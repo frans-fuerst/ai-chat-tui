@@ -114,13 +114,14 @@ prompt-map: >
     Take your time, it may be as detailed as possible for you.
 
 timeout: 30
-request-data:
+request-data-2:
+    # max_tokens: 1000
     max_tokens: -1
-    temperature: 0.6 # 1.0  0.8
+    temperature: 1.0
+    # temperature: 0.6 # 1.0  0.8
     top_p: 0.95 # 1.0  # 0.9 0.80
     min_p: 0.00
     top_k: 20 # 100
     presence_penalty: 1.0
     # presence_penalty: 1.0
     repeat_penalty: 1.0
-
