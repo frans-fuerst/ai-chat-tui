@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+from typing import Sequence
 import asyncio
 import json
 from collections.abc import AsyncIterable
@@ -12,9 +13,43 @@ from textual.app import App, ComposeResult
 from textual.containers import VerticalScroll
 from textual.widgets import Input, Markdown
 
+from pydantic import BaseModel
 
-def load_config() -> dict[str, float | str]:
-    with Path("chatconfig.yaml").open() as config_f:
+class ChatResponseBase(BaseModel, extra="forbid", frozen=True):
+    ...
+
+class ChatTimings(ChatResponseBase):
+    cache_n: int
+    prompt_n: float
+    prompt_ms: float
+    prompt_per_token_ms: float
+    prompt_per_second: float
+    predicted_n: int
+    predicted_ms: float
+    predicted_per_token_ms: float
+    predicted_per_second: float
+
+class ChatDelta(ChatResponseBase):
+    content:None|str=None
+    reasoning_content:None|str=None
+    role: None|str=None
+
+class ChatChoice(ChatResponseBase):
+    delta: ChatDelta
+    finish_reason: None|str = None
+    index: int
+
+class ChatResponse(ChatResponseBase):
+    choices: Sequence[ChatChoice]
+    timings: None|ChatTimings=None
+    created: int
+    object: str
+    system_fingerprint: str
+    id: str
+    model: str
+
+def load_config(path: str = "chatconfig.yaml") -> dict[str, float | str]:
+    with Path(path).open() as config_f:
         return yaml.safe_load(config_f)
 
 
@@ -35,11 +70,9 @@ async def chat_response(
                 if not line:
                     continue
                 try:
-                    data = json.loads(line[line.find("{") :])
-                    words = data["choices"][0]["delta"].get("content") or ""
+                    data = ChatResponse(**json.loads(line[line.find("{") :]))
+                    words = data.choices[0].delta.content or ""
                     yield words
-                except KeyError as exc:
-                    raise RuntimeError(f"Error: {exc!r} data: {data}") from exc
                 except json.JSONDecodeError:
                     if line != "data: [DONE]":
                         raise

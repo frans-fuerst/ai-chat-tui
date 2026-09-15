@@ -12,3 +12,4 @@ __pycache__/
 /chat*.md
 /chatconfig.yaml
 _UNTRACKED/
+/*.svg

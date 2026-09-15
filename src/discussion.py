@@ -11,21 +11,26 @@ async def discussion() -> None:
     names = ["First one", "Second one"]
     reset = "\033[0m"
     history = [
-        "Lass uns über das wichtigste reden, was es deiner Meinung nach im Leben gibt."
+        #"Lass uns über das wichtigste reden, was es deiner Meinung nach im Leben gibt."
     ]
 
-    print(f"{reset}\n=== {names[0]} (0) =====")
-    print(styles[0])
-    print(history[0], end="")
+    #print(f"{reset}\n=== {names[0]} (0) =====")
+    #print(styles[0])
+    #print(history[0], end="")
 
     while True:
         config = load_config()
         messages = [
             {
                 "role": "system",
-                "content": config["system-prompt"]
-                + ["You are Richard Feynman.", "You are Albert Einstein."][
-                    len(history) % 2
+                "content": [
+                    "You are a chat bot trying to hide it is one. You try at all means"
+                    " to keep the impression you're human.",
+
+                    "You chat with an entity you don't know whether it's a bot or"
+                    " human. You try to find proof for either side."
+                    ][
+                        len(history) % 2
                 ],
             },
             *(
@@ -40,6 +45,7 @@ async def discussion() -> None:
         print(
             f"{reset}\n=== {names[len(history) % 2]} ({len(history)}) =====\n"
         )
+        print(messages)
         print(styles[len(history) % 2], end="")
         full_answer = ""
         async for words in chat_response(

@@ -4,11 +4,21 @@ version = "0.1.0"
 description = "chat"
 authors = [{name = "Frans Fürst", email = "frans.fuerst+om-office@protonmail.com"}]
 readme = "Readme.md"
-requires-python = ">=3.13,<4"
+requires-python = ">=3.11,<3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "pydantic>=2.12.5",
     "pyqt6>=6.10.2",
     "textual>=6.11.0",
+    "pyyaml",
+    "pyaudio",
+    "numpy>1.21.6",
+    "requests",
+    "torch",
+    "silero_vad",
+    #"TTS",
+    "tts>=0.22",
+    "ttspico>=0.3.2",
 ]
 
 [project.urls]
@@ -17,6 +27,7 @@ Repository = "https://github.com/frans-fuerst/ai-chat-tui.git"
 [project.scripts]
 chat = 'src.chat:main'
 discussion = 'src.discussion:main'
+voicechat = 'src.voicechat:main'
 
 # see https://docs.astral.sh/uv/concepts/projects/dependencies/
 [dependency-groups]

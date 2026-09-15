@@ -1,0 +1,126 @@
+server-url: http://127.0.0.1:9000
+
+#system-prompt: >
+#    You are a pedantic, professional, super-educated engineer for all sorts of complex systems.
+
+prompt: >
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: an octopus operating a pipe organ
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements.
+    </output_instruction>
+
+prompt-female-body: >
+    You are an expert SVG artist specializing in funny comic art.
+    Your task is to generate a single, complete, valid SVG image.
+
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: an attractive female body, from torso to head
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements.
+    </output_instruction>
+
+prompt-female-body: >
+    You are an expert SVG artist specializing in funny comic art.
+    Your task is to generate a single, complete, valid SVG image.
+
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: an attractive female body, from torso to head
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements.
+    </output_instruction>
+
+prompt-tiger: >
+    You are an expert SVG artist specializing in funny comic art.
+    Your task is to generate a single, complete, valid SVG image.
+
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: tiger in a casino surrounded by attractive female tigers
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements.
+    </output_instruction>
+
+prompt-pelican: >
+    You are an expert SVG artist specializing in funny comic art. Your task is to generate a single, complete, valid SVG image of a pelican riding a bicycle.
+
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: a pelican riding a bicycle
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements.
+    </output_instruction>
+
+prompt-face-2: >
+    You are an expert SVG artist specializing in photorealistic human portraiture. Your task is to generate a single, complete, valid SVG image of a realistic human face.
+
+    <requirements>
+    - Output ONLY the raw SVG code. No explanation, no markdown, no backticks.
+    - The SVG must be self-contained, beginning with <svg and ending with </svg>
+    - viewBox="0 0 400 500", width="400", height="500"
+    - Target: a front-facing human face, neutral expression, soft studio lighting from upper-left
+    </requirements>
+
+    Don't complain you cannot do it (only SVG allowed!), just try your best.
+
+    <output_instruction>
+    Produce the complete SVG now. Prioritize structural correctness and gradient richness. Use at minimum 80 distinct SVG elements. The face must read as unmistakably human at first glance.
+    </output_instruction>
+
+prompt-face: >
+    Create an SVG of a human face as realistical as possible.
+    It should fit in square dimensions and, look production ready.
+    Just the pure snippet without the markdown fences, any comments, explanation or description.
+    Take your time, it may be as detailed as possible for you.
+
+prompt-map: >
+    Create an SVG of a realistically looking map of a small modern self-sustained town.
+    The map should look like a typical map for navigation (top down).
+    Annotate important elements in the map (as text).
+    Make it look production ready - just the snippet without comments, no explanation or description.
+    Take your time, it may be as detailed as possible for you.
+
+timeout: 30
+request-data:
+    max_tokens: -1
+    temperature: 0.6 # 1.0  0.8
+    top_p: 0.95 # 1.0  # 0.9 0.80
+    min_p: 0.00
+    top_k: 20 # 100
+    presence_penalty: 1.0
+    # presence_penalty: 1.0
+    repeat_penalty: 1.0
+
